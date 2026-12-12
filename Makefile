@@ -28,6 +28,7 @@ $(B)/test_%: tests/test_%.c $(SRC) $(HDR) | $(B)
 test: $(B)/test_il2p $(B)/test_il2p_rx
 	$(B)/test_il2p
 	$(B)/test_il2p_rx
+	$(MAKE) -s -C tests/mk
 
 # il2p-test's sources, less its main(); its own warnings aren't ours to fix
 NINO_SRC = $(filter-out %/main.c,$(wildcard $(IL2P_TEST)/src/*.c))

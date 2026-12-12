@@ -26,11 +26,22 @@ AX.25 frames go in and come out without the FCS. The receiver keeps one frame's 
 
 ## Using it
 
-Add the two `.c` files to your build and `src/` to the include path, or build `libil2p.a`:
+Add it to a project as a git submodule, pinned to a commit or a tag:
 
 ```
-make            # build/libil2p.a
+git submodule add https://github.com/PACKET-P/libil2p deps/libil2p
 ```
+
+From a Makefile, `il2p.mk` gives the file lists:
+
+```make
+include deps/libil2p/il2p.mk
+SRC    += $(IL2P_SRC)
+CFLAGS += $(IL2P_INC)
+```
+
+Any other build: compile `src/il2p.c` and `src/pkt_il2p_rx.c` with `src/` on the include path, or link `libil2p.a`
+(`make`).
 
 ```c
 #include "il2p.h"
